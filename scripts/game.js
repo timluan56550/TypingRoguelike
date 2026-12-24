@@ -1,4 +1,4 @@
-let round=9;
+let round=1;
 let currentTarget=null;
 let streak=0
 let maxStreak=0

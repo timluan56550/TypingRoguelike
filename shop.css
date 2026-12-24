@@ -75,8 +75,10 @@
     white-space: nowrap;
 }
 .equip-slot.filled{
-    border-color: rgb(206, 206, 206);
-    background: lightslategray;
+    border-color: #1a242c;
+    background: #090d10;
+       position: relative;
+        border-style: solid;
 }
     /*
 .slot-sell{
@@ -339,39 +341,51 @@ gap: 0.4rem;
         color:#ff6b6b;
 
 }
-.shop-card.common{
-    background: linear-gradient(180deg, rgba(154, 165, 177, 0.12) 0%, #10161b 60%);
+/* .equip-slot.filled.uncommon{
 }
-/* uncommon */
+.equip-slot.filled.rare{
+
+}
+.equip-slot.filled.mythic{
+    
+}
+.equip-slot.filled.legendary{
+    
+} */
+.shop-card.common{
+    background: linear-gradient(180deg, rgba(154, 165, 177, 0.12) 0%, #10161b 60%),#10161b;
+}
 .shop-card.uncommon{
     border: 0.2rem outset #368658;
-    background: linear-gradient(180deg, rgba(74, 222, 128, 0.12) 0%, #10161b 60%);
+    background: linear-gradient(180deg, rgba(74, 222, 128, 0.12) 0%, #10161b 60%),#10161b;
 }
+.shop-card.rare{
+    border: 0.2rem outset #2b6cb0;
+background: linear-gradient(180deg, rgba(96, 165, 250, 0.14) 10%, #10161b 60%),#10161b;}
+.shop-card.mythic{
+    border: 0.2rem outset #805ad5;
+background: linear-gradient(180deg, rgba(192, 132, 252, 0.15) 30%, #10161b 80%),#10161b;}
+.shop-card.legendary{
+    border: 0.2rem outset #eab308;
+background: linear-gradient(180deg, rgba(250, 204, 21, 0.2) 50%, #10161b 100%),#10161b;}
+
+
 .shop-card.uncommon .card-title,
 .shop-card.uncommon .card-rarity{
     border-color: #7cf8aa;
     color: #4ade80;
 }
 /* rare */
-.shop-card.rare{
-    border: 0.2rem outset #2b6cb0;
-background: linear-gradient(180deg, rgba(96, 165, 250, 0.14) 10%, #10161b 60%);}
 .shop-card.rare .card-title,
 .shop-card.rare .card-rarity{
     border-color: #60a5fa;
     color: #60a5fa;
 }
-.shop-card.mythic{
-    border: 0.2rem outset #805ad5;
-background: linear-gradient(180deg, rgba(192, 132, 252, 0.15) 30%, #10161b 80%);}
 .shop-card.mythic .card-title,
 .shop-card.mythic .card-rarity{
     border-color: #c084fc;
     color: #c084fc;
 }
-.shop-card.legendary{
-    border: 0.2rem outset #eab308;
-background: linear-gradient(180deg, rgba(250, 204, 21, 0.2) 50%, #10161b 100%);}
 .shop-card.legendary .card-title,
 .shop-card.legendary .card-rarity{
     border-color: #facc15;
@@ -418,13 +432,25 @@ gap: 0.4rem;
     transform: translate(-50%,-50%) translateY(3px);
 
 }
-.equip-slot.filled{ 
-    position: relative;
-    
+.equip-slot.filled.uncommon{
+    border-color:#368658;
+    background: linear-gradient(70deg, rgba(74, 222, 128, 0.12) 0%, #10161b 60%),#10161b;
+}
+.equip-slot.filled.rare{
+      border-color: #2b6cb0;
+background: linear-gradient(70deg, rgba(96, 165, 250, 0.14) 10%, #10161b 60%),#10161b;
+}
+.equip-slot.filled.mythic{
+     border-color: #805ad5;
+background: linear-gradient(70deg, rgba(192, 132, 252, 0.15) 30%, #10161b 80%),#10161b;
+}
+.equip-slot.filled.legendary{
+      border-color: #eab308;
+background: linear-gradient(70deg, rgba(250, 204, 21, 0.2) 50%, #10161b 100%),#10161b;
 }
 .equip-slot.filled:hover{
-    background: #171e24;
-    border-color: gray;
+    filter: brightness(1.5);
+    scale: 1.05;
 }
 .equip-slot.filled:hover .slot-sell-button{
 opacity: 1;
@@ -454,3 +480,62 @@ gap: 0.2rem;
 .slot-sell-button:hover{
     background: #ea5858;
 }
+#slot-hover-card{
+position: absolute;
+bottom: 20%;
+left: 50%;
+transform: translateX(-50%);
+pointer-events: none;
+}
+#slot-hover-card .card-title,
+#slot-hover-card .card-rarity{
+    font-size: 0.65rem;
+}
+#slot-hover-card .card-trigger{
+    font-size: 0.45rem;
+}
+#slot-hover-card .shop-card{
+    width: 10rem;
+    min-height: 12.69rem;
+    height: auto;
+    padding: 1rem 0.5rem 0.6rem;
+    gap: 0.3rem;
+    opacity: 1;
+    transform: translateY(10rem) scale(0.1);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#slot-hover-card .shop-card.hover-open{
+    transform: translateY(0) scale(1);
+}
+#slot-hover-card .card-image{
+height: 2rem;
+}
+#slot-hover-card .card-lines-scroll,
+#slot-hover-card .card-lines.oneof,
+#slot-hover-card .card-lines-oneof{
+    overflow: visible;
+}
+#slot-hover-card .card-line{
+font-size: 0.6rem;
+line-height: 0.7rem;
+}
+#slot-hover-card .card-line-trigger{
+    font-size: 0.45rem;
+    top: -18%;
+}
+#slot-hover-card .card-line-box.has-header {
+    padding-top: 0.7rem;
+}
+#slot-hover-card .card-lines,
+#slot-hover-card .card-line-box{
+padding: 0.25rem 0.5rem;
+}
+/* #slot-hover-card .shop-card,
+#slot-hover-card .shop-card.common,
+#slot-hover-card .shop-card.mythic,
+#slot-hover-card .shop-card.legendary,
+#slot-hover-card .shop-card.rare,
+#slot-hover-card .shop-card.uncommon{
+    background: #10161b;
+    background-color: ;
+} */

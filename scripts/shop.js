@@ -22,6 +22,9 @@ class shopStuff{
             this.updateReroll()
         })
         this.updateReroll()
+        this.slotHoverCard=document.getElementById("slot-hover-card")
+        this.shopStuff=document.getElementById("shop-stuff")
+
         // this.slotHoverCard=document.getElementById("slot-hover-card")
 
     }
@@ -38,12 +41,7 @@ class shopStuff{
 // triggers:
 // lines:
 // raw:
-hideHoverCard(){
 
-}
-showHoverCard(){
-    
-}
 updateReroll(){
     const able=playerCoins.coins>=this.rerollCost
         this.rerollShopButton.classList.toggle("disabled", !able)
@@ -70,7 +68,7 @@ renderShopSlots(transform=true){
     //ms
     
     if(entry.item){
-    slotElement.classList.add("filled")
+    slotElement.classList.add("filled", entry.item.rarity)
 
     //title
     const titleElement=document.createElement("span")
@@ -89,7 +87,15 @@ renderShopSlots(transform=true){
     })
     slotElement.appendChild(sellButton)
     }
+    slotElement.addEventListener("mouseenter",()=>{
+        this.showHoverCard(entry.item, slotElement)
+    })
+    slotElement.addEventListener("mouseleave",()=>{
+        this.hideHoverCard()
+        
+    })
     this.slotsBar.appendChild(slotElement)
+
     if(transform){
         slotElement.style.transitionDelay=index*70+"ms"
     requestAnimationFrame(()=>{
@@ -100,6 +106,27 @@ slotElement.classList.add("mount")        })
     }
     });
 
+}
+showHoverCard(item, slotElement){
+const card=this.createCard(item, {showAction:false})
+    card.classList.add("mount")
+    this.slotHoverCard.replaceChildren(card)
+    this.slotHoverCard.style.display="block"
+
+    const shop=this.shopStuff.getBoundingClientRect()
+    const slot=slotElement.getBoundingClientRect()
+    //distance from the shop to slot + half the width so its the exact center
+    const center=(slot.left-shop.left) + slot.width/2
+    const percent=(center/shop.width)*100
+    this.slotHoverCard.style.left=percent+"%"
+    requestAnimationFrame(()=>{
+        card.classList.add("hover-open")
+    })
+}
+
+hideHoverCard(){
+    this.slotHoverCard.style.display="none"
+    this.slotHoverCard.replaceChildren()
 }
 exitShop(){
     const gameBox=document.getElementById("game-box")
@@ -317,7 +344,8 @@ createCard(item,{showAction, onBuy}={}){
             uncommon: 25,
             rare: 15,
             mythic: 0.8,
-            legendary: 0,
+            legendary: 0,   
+            
         }
         //gets the id for every upgrade
         const equippedIds= new Set(this.inventory.equipped.filter(slot=>slot.item!==null)
